@@ -1,6 +1,8 @@
 #include "embedding.h"
 #include "debugger.h"
+#ifdef ENABLE_BUILTIN_WEB_PERFORMANCE
 #include "builtins/web/performance.h"
+#endif
 
 namespace builtins::web::console {
 
@@ -155,10 +157,12 @@ __attribute__((export_name("call"))) uint32_t call(uint32_t fn_idx,
     content_debugger::maybe_init_debugger(Runtime.engine, true);
     js::ResetMathRandomSeed(Runtime.cx);
     Runtime.first_call = false;
+#ifdef ENABLE_BUILTIN_WEB_PERFORMANCE
     if (Runtime.clocks) {
       builtins::web::performance::Performance::timeOrigin.emplace(
           std::chrono::high_resolution_clock::now());
     }
+#endif
   }
   if (Runtime.cur_fn_idx != -1) {
     Runtime.engine->abort("(call) unexpected call state, post_call was not called after last call");

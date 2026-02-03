@@ -8,8 +8,8 @@ target/
 /shared
 examples/hello-world/guest/package-lock.json
 examples/hello-world/guest/hello.component.wasm
-/build-debug
-/build-release
+/build-*/
+/deps/
 .vscode
 /package-lock.json
 .idea

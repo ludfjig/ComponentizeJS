@@ -1,3 +1,4 @@
 [submodule "StarlingMonkey"]
 	path = StarlingMonkey
-	url = git@github.com:bytecodealliance/StarlingMonkey
+	url = https://github.com/ludfjig/StarlingMonkey.git
+	branch = minimal
